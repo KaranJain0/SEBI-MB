@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Module 8: SEBI (Merchant Bankers) Regulations, 1992 — Deep Master App</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-header: rgba(11, 17, 32, 0.96);
+      --bg-card: #111827;
+      --bg-card-elevated: #1e293b;
+      --bg-input: #172033;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Glassmorphic Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .module-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stats-pill .studied-count {
+      color: var(--green);
+    }
+
+    .stats-pill .star-count {
+      color: var(--amber);
+    }
+
+    .header-progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .header-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .header-progress-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Search & Filter Controls */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chapter-select {
+      flex: 0 1 275px;
+      min-width: 170px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .chapter-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 2px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Study Cards */
+    .study-card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .study-card.is-starred {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .study-card.is-mastered {
+      border-left: 3px solid var(--green);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .reg-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .mastered-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .star-btn,
+    .master-btn {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn {
+      font-size: 1.05rem;
+    }
+
+    .star-btn.starred {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .master-btn.mastered {
+      color: var(--green);
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .statutory-text {
+      margin: 10px 0 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .collapsible-body {
+      margin-top: 10px;
+    }
+
+    .collapsible-body.collapsed {
+      display: none;
+    }
+
+    .toggle-details-btn {
+      margin-top: 10px;
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-label {
+      margin: 12px 0 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+    }
+
+    .detail-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* Easy Hinglish Example Box */
+    .hinglish-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--teal-bg);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-left: 3.5px solid var(--teal);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.62;
+    }
+
+    .hinglish-box-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .cs-trap-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--amber);
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+
+    .cs-trap-box strong {
+      color: var(--amber);
+    }
+
+    /* Flashcards Mode */
+    .slide-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-top-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slide-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .flashcard-recall-mask {
+      margin-top: 14px;
+      padding: 20px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card-elevated);
+      text-align: center;
+    }
+
+    .reveal-btn {
+      background: var(--amber);
+      color: #111827;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slide-nav-btn {
+      flex: 1;
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-nav-btn.primary {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    .slide-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Compliance Matrix Tables */
+    .matrix-section-title {
+      margin: 18px 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .matrix-section-title:first-child {
+      margin-top: 2px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    /* Scenario Quiz */
+    .quiz-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .reset-btn {
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .reset-btn.danger:hover {
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    .scenario-box {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .quiz-question {
+      margin: 10px 0 8px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 0.95rem; }
+      .study-card { padding: 13px; }
+      .card-title { font-size: 0.94rem; }
+      .stats-pill { font-size: 0.71rem; padding: 4px 10px; }
+      .chapter-select { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div>
+          <div class="module-kicker">Module 8 • CS Professional Mastery • Securities Law</div>
+          <h1>Module 8: SEBI (Merchant Bankers) Regulations, 1992 — Deep Master App</h1>
+          <div class="subtitle">Chapters I–VI &amp; Schedules I–IV (Categories I–IV, ₹5 Cr Net Worth, Reg. 13A Ring-Fencing, Reg. 21A Associate Bar, Underwriting 5% / 20x) + Easy Hinglish Examples</div>
+        </div>
+        <div class="stats-pill" id="statsPill">
+          <span>14 Cards</span>
+          <span>•</span>
+          <span class="star-count">★ 0 Starred</span>
+          <span>•</span>
+          <span class="studied-count">✓ 0 Read</span>
+          <span>•</span>
+          <span>Quiz 0/15</span>
+        </div>
+      </div>
+
+      <div class="header-progress-wrap">
+        <div class="header-progress-track">
+          <div class="header-progress-fill" id="headerProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="header-progress-label" id="headerProgressLabel">0% Read</div>
+      </div>
+
+      <div class="filter-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search Category I-IV, ₹5 Cr net worth, Reg. 13A, Reg. 21A associate, 5% underwriting, 20x limit, 15-day disclosure, SCORES 21 days..."
+          aria-label="Search SEBI Merchant Bankers regulations, limits, and Hinglish examples"
+        />
+        <select id="chapterSelect" class="chapter-select" aria-label="Filter by Chapter">
+          <option value="ALL">All Chapters I–VI &amp; Schedules (14 Cards)</option>
+          <option value="CH_I">Chapter I: Definitions &amp; Issue Management (Reg. 1–2)</option>
+          <option value="CH_II">Chapter II: Registration, Categories &amp; Net Worth (Reg. 3–12)</option>
+          <option value="CH_III">Chapter III: Code of Conduct, Reg. 13A, 21A &amp; Underwriting (Reg. 13–28B)</option>
+          <option value="CH_IV">Chapter IV: Inspection &amp; Disciplinary Procedure (Reg. 29–34)</option>
+          <option value="CH_V">Chapter V–VI &amp; Schedules I–IV: Default, Penalties &amp; Fees (Reg. 35–36)</option>
+        </select>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Study Views">
+        <button type="button" class="tab-btn active" data-tab="CARDS">📚 Study Cards</button>
+        <button type="button" class="tab-btn" data-tab="STARRED">★ Starred Revision</button>
+        <button type="button" class="tab-btn" data-tab="SLIDES">🗂️ Flashcards</button>
+        <button type="button" class="tab-btn" data-tab="MATRIX">📊 Matrices &amp; Timelines</button>
+        <button type="button" class="tab-btn" data-tab="QUIZ">🎯 Scenario MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sebi_mb_master_v1";
+
+      const defaultState = {
+        starred: [],
+        studied: [],
+        collapsed: [],
+        quizAnswers: {},
+        quizScore: 0,
+        slideIndex: 0,
+        slideRevealed: false,
+        shuffledOrder: null,
+        flashcardMastered: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+            studied: Array.isArray(parsed.studied) ? parsed.studied : [],
+            collapsed: Array.isArray(parsed.collapsed) ? parsed.collapsed : [],
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            quizScore: typeof parsed.quizScore === "number" ? parsed.quizScore : 0,
+            slideIndex: typeof parsed.slideIndex === "number" ? parsed.slideIndex : 0,
+            slideRevealed: Boolean(parsed.slideRevealed),
+            shuffledOrder: Array.isArray(parsed.shuffledOrder) ? parsed.shuffledOrder : null,
+            flashcardMastered: Array.isArray(parsed.flashcardMastered) ? parsed.flashcardMastered : []
+          };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      let state = loadState();
+      let activeTab = "CARDS";
+      let activeChapter = "ALL";
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors in sandboxed iframes
+        }
+        updateHeaderStats();
+      }
+
+      /* =========================================================================
+         14 COMPREHENSIVE STUDY CARDS (CHAPTERS I–VI + SCHEDULES I–IV)
+         WITH SUPER-SIMPLE EVERYDAY HINGLISH EXAMPLES
+         ========================================================================= */
+      const cardsData = [
+        {
+          id: "mb-ch1-definitions-role",
+          chapter: "CH_I",
+          regBadge: "Regulation 1 & 2",
+          chapterTag: "Chapter I • Applicability, 'Merchant Banker', 'Principal Officer' & 'Associate'",
+          title: "Applicability & Core Statutory Definitions: Merchant Banker, Issue Management, Principal Officer & Associate",
+          statutoryText:
+            "SEBI (Merchant Bankers) Regulations, 1992 regulate every entity acting as an issue manager, underwriter, corporate advisor, or manager to open offers, buy-backs, and delistings in India's capital markets.",
+          bullets: [
+            "<strong>Merchant Banker [Reg. 2(1)(cb)]:</strong> Any person who is engaged in the business of <strong>Issue Management</strong> either by making arrangements regarding selling, buying, or subscribing to securities or acting as manager, consultant, adviser, or rendering corporate advisory service in relation to such issue management.",
+            "<strong>Scope of Issue Management & Corporate Advisory:</strong> Includes managing IPOs/FPOs/Rights/QIPs (as Book Running Lead Manager / BRLM), managing Open Offers under SAST, Buy-Backs, Delisting Offers, underwriting public issues, debt syndication, project appraisal, and issuing fairness opinions / valuation reports in M&A schemes.",
+            "<strong>Lead Merchant Banker [Reg. 2(1)(ca)]:</strong> In relation to any issue, the Merchant Banker appointed to manage the issue and responsible for due diligence, drafting offer documents (DRHP/RHP), and coordinating with SEBI and stock exchanges.",
+            "<strong>Principal Officer [Reg. 2(1)(d)]:</strong> An employee of the Merchant Banker who has been designated as such by the Merchant Banker and is <strong>responsible for the decisions and operations</strong> of the Merchant Banker.",
+            "<strong>Associate [Reg. 2(1)(a)]:</strong> In relation to a Merchant Banker, includes: (i) any person directly or indirectly controlled by, or controlling, or under common control with the Merchant Banker; (ii) any relative of a director/promoter of the Merchant Banker; (iii) any body corporate in which the Merchant Banker or its directors/promoters hold <strong>20% or more (≥20%)</strong> voting rights, or vice versa.",
+            "<strong>Body Corporate [Reg. 2(1)(aa)]:</strong> Has the meaning assigned under Section 2(11) of the Companies Act, 2013."
+          ],
+          hinglishExample:
+            "Socho ek company 'FreshBite Foods' apna IPO laana chahti hai. Company ko nahi pata DRHP kaise likhte hain, SEBI se approval kaise lete hain, ya share ka price kaise set karte hain. Toh FreshBite ek SEBI-registered Merchant Banker (jaise ICICI Securities ya Kotak Mahindra Capital) ko hire karti hai! Merchant Banker IPO ka 'Wedding Planner' hota hai—saara paperwork, due diligence, pricing aur listing wahi sambhalta hai. Aur us Merchant Banker ke andar jo senior officer saare bade decisions ke liye zimmedar hota hai, use 'Principal Officer' kehte hain!",
+          csTrap:
+            "Notice the Associate threshold in Reg. 2(1)(a): Holding 20% or more (≥20%) voting power (or common control) makes two entities 'Associates'—which directly triggers the conflict-of-interest ban under Reg. 21A!"
+        },
+        {
+          id: "mb-ch2-registration-categories",
+          chapter: "CH_II",
+          regBadge: "Regulation 3, 4 & 5",
+          chapterTag: "Chapter II • Form A Application & Categories I, II, III & IV",
+          title: "Mandatory Registration [Reg. 3] & The Four Categories of Merchant Bankers (Category I to IV)",
+          statutoryText:
+            "No person can act as a Merchant Banker without holding a Certificate of Registration granted by SEBI in Form B upon an application made in Form A across one of four prescribed activity categories.",
+          bullets: [
+            "<strong>Mandatory Registration [Reg. 3]:</strong> An application for grant of a certificate of registration as a Merchant Banker must be made to SEBI in <strong>Form A (Schedule I)</strong>, accompanied by the non-refundable application fee prescribed in Schedule II.",
+            "<strong>Category I Merchant Banker [Reg. 3(2)(a)]:</strong> Authorized to carry on <strong>ANY activity of Issue Management</strong>—including preparation of prospectus/offer documents, determining financial structure, tie-up of financiers, final allotment, refund of subscription, underwriting, acting as advisor, consultant, manager, or portfolio manager. <strong>CRITICAL RULE:</strong> Under SEBI (ICDR), SAST, Buy-Back, and Delisting Regulations, <strong>ONLY a Category I Merchant Banker</strong> can be appointed as Lead Manager / Book Running Lead Manager (BRLM)!",
+            "<strong>Category II Merchant Banker [Reg. 3(2)(b)]:</strong> Authorized to act ONLY as <strong>advisor, consultant, co-manager, underwriter, or portfolio manager</strong> (cannot act as Lead Manager to an issue).",
+            "<strong>Category III Merchant Banker [Reg. 3(2)(c)]:</strong> Authorized to act ONLY as <strong>underwriter, advisor, or consultant</strong> to an issue (cannot act even as co-manager or lead manager).",
+            "<strong>Category IV Merchant Banker [Reg. 3(2)(d)]:</strong> Authorized to act ONLY as <strong>advisor or consultant</strong> to an issue (cannot underwrite, co-manage, or lead-manage).",
+            "<strong>SEBI Regulatory Modernization Direction (2024–2025 Framework):</strong> SEBI has actively moved towards consolidating registration into a unified/streamlined Category I / activity-based regime while phasing out dormant lower categories (Categories II–IV) and ring-fencing non-SEBI activities."
+          ],
+          hinglishExample:
+            "Merchant Banker ki 4 Categories ko driving license ki tarah samjho: (1) Category I = Heavy All-India License—tum IPO ke Lead Manager ban sakte ho, underwriting kar sakte ho, advisor ban sakte ho, sab kuch allowed! (2) Category II = Co-manager, underwriter ya advisor ban sakte ho, par Lead Manager nahi; (3) Category III = Sirf underwriter ya advisor; aur (4) Category IV = Sirf advisor/consultant (na underwriting kar sakte ho, na issue manage kar sakte ho)! Exam mein yaad rakhna: IPO, Open Offer, Buy-back ya Delisting ka Lead Manager sirf Category I Merchant Banker hi ban sakta hai!",
+          csTrap:
+            "Exam Favourite: Can a Category II Merchant Banker act as Lead Manager to an IPO or Open Offer? NO! Only a Category I Merchant Banker can act as Lead Manager (Category II can at most act as Co-Manager)."
+        },
+        {
+          id: "mb-ch2-eligibility-networth",
+          chapter: "CH_II",
+          regBadge: "Regulation 6, 7, 8, 8A & 9A",
+          chapterTag: "Chapter II • Eligibility Criteria, ₹5 Crore Net Worth, NBFC Bar & Registration Conditions",
+          title: "Eligibility Criteria [Reg. 6], ₹5 Crore Capital Adequacy [Reg. 7], Grant of Certificate & Conditions [Reg. 9A]",
+          statutoryText:
+            "SEBI evaluates every applicant strictly on corporate structure (excluding NBFCs), qualified manpower, infrastructure, ₹5 Crore minimum net worth, and 'Fit and Proper' integrity before granting permanent registration in Form B.",
+          bullets: [
+            "<strong>Corporate Entity Requirement & NBFC Exclusion [Reg. 6(a)]:</strong> The applicant MUST be a <strong>Body Corporate OTHER THAN a Non-Banking Financial Company (NBFC)</strong> as defined under Section 45-I(f) of the RBI Act, 1934 (Exception: A Primary Dealer registered with RBI may be granted registration).",
+            "<strong>Minimum 2 Qualified & Experienced Persons [Reg. 6(b)]:</strong> The applicant must have in its employment a <strong>minimum of 2 persons</strong> who have the experience to conduct the business of a Merchant Banker (typically professionally qualified in finance, law, accountancy, or business management).",
+            "<strong>Infrastructure & Litigation Check [Reg. 6(c)-(f)]:</strong> Adequate office space, equipment, and manpower; no person directly/indirectly connected has been refused registration by SEBI; neither the applicant nor its director/partner/principal officer is involved in any litigation connected with the securities market having an adverse bearing on its business.",
+            "<strong>Fit and Proper Person [Reg. 6(gg)]:</strong> Applicant must fulfill the 'Fit and Proper Person' criteria specified in <strong>Schedule II of the SEBI (Intermediaries) Regulations, 2008</strong> (integrity, honesty, ethical behaviour, absence of convictions/restraint orders).",
+            "<strong>Capital Adequacy / Minimum Net Worth [Reg. 7]:</strong> The capital adequacy requirement shall NOT be less than the net worth of <strong>₹5 Crores (Rupees Five Crores)</strong> for Category I (calculated as paid-up capital + free reserves minus accumulated losses & deferred expenditure; SEBI's 2024/2025 modernization proposals further introduce liquid net worth and minimum revenue/activity benchmarks so inactive shell merchant bankers do not retain registration).",
+            "<strong>Permanent Registration & Conditions [Reg. 8, 8A & 9A]:</strong> Certificate in <strong>Form B</strong> remains valid unless suspended or cancelled by SEBI, subject to: (a) obtaining <strong>prior approval of SEBI for any change in control</strong>; (b) paying recurring fees every 3 years; (c) taking adequate steps for redressal of investor grievances within <strong>21 calendar days / 1 month</strong>; and (d) maintaining ₹5 Crore net worth continuously."
+          ],
+          hinglishExample:
+            "Agar tumhe apni Merchant Banking company kholni hai, toh SEBI 5 pakki shartein dekhegi: (1) Tumhari company ek Body Corporate honi chahiye, lekin NBFC nahi honi chahiye [Reg. 6(a)]—kyunki NBFC ka lending business aur IPO management mix hone se conflict ho sakta hai; (2) Office mein kam se kam 2 experienced/qualified experts hone chahiye [Reg. 6(b)]; (3) Bank/books mein kam se kam ₹5 Crore ka Net Worth hona chahiye [Reg. 7]; (4) Directors 'Fit & Proper' clean record wale hon; aur (5) Registration milne ke baad agar company ka owner ('Control') badalna ho toh pehle SEBI ki permission leni padegi [Reg. 9A]!",
+          csTrap:
+            "Double Trap in Reg. 6: (1) An NBFC CANNOT be registered as a Merchant Banker; (2) Minimum number of experienced persons required in employment is TWO (2), not five!"
+        },
+        {
+          id: "mb-ch3-code-of-conduct-segregation",
+          chapter: "CH_III",
+          regBadge: "Regulation 13 & 13A + Schedule III",
+          chapterTag: "Chapter III • Code of Conduct (Schedule III) & Ring-Fencing of Activities (Reg. 13A)",
+          title: "Code of Conduct [Reg. 13 & Schedule III] & Restriction on Other Business Activities [Reg. 13A]",
+          statutoryText:
+            "Every Merchant Banker must abide by the binding Code of Conduct in Schedule III—maintaining Chinese walls, due diligence, and integrity—and is strictly prohibited by Regulation 13A from carrying on any non-securities business.",
+          bullets: [
+            "<strong>Binding Code of Conduct [Reg. 13 & Schedule III]:</strong> Mandates that a Merchant Banker shall: (1) make all efforts to protect the interests of investors; (2) maintain high standards of integrity, dignity, and fairness; (3) fulfill obligations in a prompt, ethical, and professional manner; (4) exercise <strong>independent professional judgment</strong> and <strong>due diligence</strong> to ensure statements in offer documents are true, fair, and adequate; (5) avoid conflict of interest and make adequate disclosures of potential conflicts; (6) maintain an <strong>arms-length relationship</strong> between its merchant banking activity and any other activity; and (7) maintain strict <strong>Chinese Walls</strong> (information barriers) so confidential IPO/M&A data does not leak to its broking/research/trading desks.",
+            "<strong>Prohibition on Non-Securities Business [Reg. 13A]:</strong> No Merchant Banker, other than a Bank or a Public Financial Institution (PFI), who has been granted a certificate of registration shall carry on any business <strong>other than that in the securities market</strong>! (Any existing non-securities business had to be hived off/ring-fenced into a separate legal entity).",
+            "<strong>SEBI 2024–2025 Ring-Fencing Mandate:</strong> Unregulated activities (such as private equity syndication outside SEBI ambit, pure management consulting, or non-SEBI financial advisory) must be strictly hived off into a separate legal entity with distinct branding/disclosures so clients are not misled into believing those activities are SEBI-regulated."
+          ],
+          hinglishExample:
+            "Maan lo 'Alpha Capital Ltd.' ek registered Merchant Banker hai. Alpha Capital sochti hai—'Chalo side mein real estate brokerage ya kapde ka export business bhi shuru kar lete hain!' SEBI Reg. 13A kehti hai—'Bilkul mana hai! Bank ya PFI ke alawa koi bhi Merchant Banker securities market ke bahar koi aur business nahi kar sakta!' Iske alawa, Alpha Capital ke andar jo team kisi company ka IPO bana rahi hai, unke aur unki share-broking team ke beech ek invisible deewar ('Chinese Wall') honi chahiye taaki IPO ki secret news broking desk tak leak na ho!",
+          csTrap:
+            "Who is exempt from Reg. 13A's bar on carrying on other business? A Bank or a Public Financial Institution (PFI)—because banks naturally conduct banking business alongside merchant banking!"
+        },
+        {
+          id: "mb-ch3-books-records-halfyearly",
+          chapter: "CH_III",
+          regBadge: "Regulation 14, 15, 16, 17 & 18",
+          chapterTag: "Chapter III • Books of Account, 5-Year Preservation & Half-Yearly Financial Results",
+          title: "Maintenance of Books & Records [Reg. 14], 5-Year Preservation [Reg. 16] & Half-Yearly Results [Reg. 15]",
+          statutoryText:
+            "Merchant Bankers must maintain audited financial books and transaction records for at least 5 years, submit unaudited half-yearly financial results to SEBI, and rectify any audit deficiencies within 2 months.",
+          bullets: [
+            "<strong>Mandatory Books of Account & Records [Reg. 14(1)]:</strong> Every Merchant Banker shall keep and maintain: (a) a copy of the <strong>Balance Sheet</strong> as at the end of each accounting period; (b) a copy of the <strong>Profit and Loss Account</strong> for that period; (c) a copy of the <strong>Auditor's Report</strong> on the accounts for that period; (d) a statement of financial position; and (e) records and documents relating to due diligence exercised in pre-issue and post-issue activities of issue management, takeover, buyback, and delisting.",
+            "<strong>Intimation of Place of Maintenance [Reg. 14(2)]:</strong> Every Merchant Banker shall intimate to SEBI the place where the books of account, records, and documents are maintained.",
+            "<strong>Submission of Half-Yearly Results [Reg. 15]:</strong> Every Merchant Banker shall furnish to SEBI <strong>half-yearly unaudited financial results</strong> when required by SEBI with a view to monitor the capital adequacy (₹5 Crore net worth) of the Merchant Banker.",
+            "<strong>Minimum 5-Year Preservation Period [Reg. 16]:</strong> Subject to the provisions of any other law, the Merchant Banker shall preserve the books of account and other records and documents maintained under Regulation 14 for a <strong>minimum period of 5 YEARS</strong>.",
+            "<strong>Report on Steps Taken on Auditor's Report [Reg. 17]:</strong> Every Merchant Banker shall, within <strong>2 MONTHS from the date of the Auditor's Report</strong>, take steps to rectify the deficiencies, if any, made out in the auditor's report and inform SEBI accordingly."
+          ],
+          hinglishExample:
+            "Merchant Banker ko har IPO ki due diligence files, balance sheet, P&L aur auditor report kam se kam 5 SAAL tak sambhal kar rakhni padti hain [Reg. 16]—taaki agar 3 saal baad kisi IPO mein ghapla nikle toh SEBI files check kar sake! Saath hi, har 6 mahine mein unaudited half-yearly results SEBI ko bhejne hote hain taaki SEBI dekh sake ki ₹5 Crore ka net worth barkarar hai ya nahi [Reg. 15], aur agar Auditor ne koi galti nikali hai toh 2 mahine ke andar sudhar kar SEBI ko batana padta hai [Reg. 17]!",
+          csTrap:
+            "Compare record preservation periods across SEBI laws: SEBI (PIT) SDD = 8 years; SEBI (PIT) Disclosures = 5 years; SEBI (Merchant Bankers) Books & Due Diligence Records [Reg. 16] = 5 years!"
+        },
+        {
+          id: "mb-ch3-lead-manager-responsibilities",
+          chapter: "CH_III",
+          regBadge: "Regulation 18, 19, 20 & 21",
+          chapterTag: "Chapter III • Agreement with Issuer, Multiple Lead Managers & Post-Issue Duties",
+          title: "Responsibilities of Lead Managers [Reg. 20], Agreement with Issuer & Division of Responsibilities",
+          statutoryText:
+            "Before managing any public or rights issue, the Lead Merchant Banker must enter into a formal agreement with the issuer defining mutual rights and liabilities, and remains responsible until allotment, refund, and listing are completed.",
+          bullets: [
+            "<strong>Mandatory Agreement Before Issue Management [Reg. 18 & Schedule IV]:</strong> No Lead Merchant Banker shall agree to manage or be associated with any issue unless it enters into an <strong>agreement with the body corporate (issuer)</strong> setting out their mutual rights, liabilities, and obligations relating to such issue (covering disclosures, allotment, and refund).",
+            "<strong>Multiple Lead Managers — Statement of Responsibilities [Reg. 19]:</strong> Where an issue is managed by more than one Lead Merchant Banker, the rights, obligations, and responsibilities of each Lead Manager must be clearly demarcated in a <strong>Statement of Responsibilities</strong> submitted to SEBI along with the draft offer document (DRHP) so no Lead Manager can shift blame onto another.",
+            "<strong>End-to-End Responsibilities of Lead Manager [Reg. 20]:</strong> No Lead Manager shall agree to manage or be associated with any issue unless his responsibilities relating to issue management—specifically covering <strong>disclosures, allotment, and refund</strong>—are clearly defined, allocated, and determined. Even if registrars (RTA) or bankers to the issue are appointed, the Lead Manager remains overall responsible for supervising post-issue activities until final listing and trading permission.",
+            "<strong>Due Diligence Certificate:</strong> The Lead Manager must submit a formal <strong>Due Diligence Certificate</strong> to SEBI confirming that all disclosures in the offer document are true, fair, and adequate to enable investors to make a well-informed decision."
+          ],
+          hinglishExample:
+            "Maan lo ek ₹2,000 Crore ke bade IPO mein 3 bade Merchant Bankers (Kotak, Axis, aur ICICI) ko milkar Lead Manager banaya gaya hai. Kal ko agar IPO mein koi galti hui, toh teeno ek-doosre par ungli na uthayein isliye DRHP ke saath hi SEBI ko ek 'Statement of Responsibilities' dena padta hai [Reg. 19]—jismein saaf likha hota hai ki Kotak DRHP drafting dekhega, Axis marketing aur QIB book dekhega, aur ICICI allotment aur refund dekhega! Aur jab tak shares exchange par list na ho jayein, Lead Manager ki zimmedari khatam nahi hoti [Reg. 20]!",
+          csTrap:
+            "If a Merchant Banker manages an issue WITHOUT executing a written agreement with the issuer under Reg. 18, it attracts a direct monetary penalty under Section 15B of the SEBI Act, 1992!"
+        },
+        {
+          id: "mb-ch3-associate-restriction-21a",
+          chapter: "CH_III",
+          regBadge: "Regulation 21A",
+          chapterTag: "Chapter III • Conflict of Interest: Bar on Associate Acting as Lead Manager",
+          title: "Restriction on Appointment as Lead Manager When Associate [Reg. 21A]: Rule & Two Narrow Exceptions",
+          statutoryText:
+            "To guarantee unbiased due diligence on the issuer company, Regulation 21A prohibits a Merchant Banker from acting as Lead Manager to an issue if either the Merchant Banker or any of its associates is an 'Associate' of the issuer.",
+          bullets: [
+            "<strong>Core Prohibition [Reg. 21A(1)]:</strong> A Merchant Banker shall <strong>NOT be Lead Manager</strong> to any issue if it is an <strong>Associate of the body corporate (issuer)</strong>—for example, where the issuer holds ≥20% shares in the Merchant Banker, or the Merchant Banker holds ≥20% in the issuer, or both are controlled by the same parent group/promoter.",
+            "<strong>Explanation of 'Associate' [Reg. 21A Explanation]:</strong> A Merchant Banker is deemed to be an associate of the issuer if: (i) either of them controls, directly or indirectly through its subsidiary or relative, <strong>not less than 15% (≥15%) of the voting power</strong> of the other (note: Reg. 21A specifically uses the stricter <strong>15% voting power</strong> test for issuer-association!); OR (ii) either of them, directly or indirectly, by itself or in combination with other persons, exercises control over the other; OR (iii) there is a common director, excluding independent director, on the Board of Directors of the issuer and the Merchant Banker.",
+            "<strong>Two Narrow Exceptions [Proviso to Reg. 21A(1)]:</strong> A Merchant Banker who is an associate of the issuer may be appointed ONLY if it limits its role strictly to: (1) <strong>Marketing of the issue</strong>; OR (2) <strong>Underwriting of the issue</strong>—PROVIDED proper disclosures of such association are made in the offer document (and it CANNOT perform due diligence or act as sole/main Lead Manager responsible for disclosures)!"
+          ],
+          hinglishExample:
+            "Socho 'Tata-like Group' ki ek company 'Star Motors Ltd.' apna IPO laana chahti hai, aur usi group ki ek Merchant Banking subsidiary 'Star Capital Ltd.' hai (jismein common director hai ya ≥15% voting power ka rishta hai). Kya Star Capital apne hi group ki Star Motors ke IPO ki Lead Manager ban sakti hai? SEBI Reg. 21A kehti hai—'Bilkul nahi! Apne hi bhai ka exam check karoge toh galti chhupa loge!' Haan, Star Capital sirf IPO ki marketing ya underwriting kar sakti hai—due diligence aur Lead Manager ka kaam kisi independent bahari Merchant Banker ko hi karna padega!",
+          csTrap:
+            "CRITICAL EXAM DISTINCTION: While general 'Associate' under Reg. 2(1)(a) uses ≥20% voting rights, the specific Explanation to Regulation 21A triggers the Lead Manager ban at ≥15% voting power OR any common non-independent director!"
+        },
+        {
+          id: "mb-ch3-underwriting-obligations",
+          chapter: "CH_III",
+          regBadge: "Regulation 22 & 22B",
+          chapterTag: "Chapter III • Underwriting Obligations: 5% / ₹25 Lakh Floor & 20x Net Worth Ceiling",
+          title: "Underwriting Obligations [Reg. 22 & 22B]: Minimum 5% / ₹25 Lakh Rule & Maximum 20x Net Worth Cap",
+          statutoryText:
+            "Regulations 22 and 22B regulate the underwriting commitments of a Merchant Banker, ensuring skin-in-the-game in managed issues while preventing over-leveraging beyond 20 times its net worth.",
+          bullets: [
+            "<strong>Minimum Underwriting Obligation [Reg. 22]:</strong> In respect of every issue to be managed, the Lead Merchant Banker holding a Certificate under Category I shall accept a <strong>minimum underwriting obligation of 5% of the total underwriting commitment or ₹25 Lakhs, whichever is LESS</strong>. (Note: If the Lead Merchant Banker is unable to accept the minimum underwriting obligation, it must make arrangement for having the issue underwritten to that extent by a SEBI-registered Underwriter/Merchant Banker and furnish details to SEBI).",
+            "<strong>Upper Ceiling on Total Underwriting Commitments [Reg. 22B]:</strong> The total underwriting obligations of a Merchant Banker across all issues at any point of time shall <strong>NOT exceed 20 TIMES (20x) of its Net Worth</strong>.",
+            "<strong>Mandatory Underwriting Agreement [Reg. 22A]:</strong> Every Merchant Banker acting as an underwriter must enter into a valid underwriting agreement with the body corporate specifying the period, commission, and devolvement obligations (how many days to subscribe if the issue devolves).",
+            "<strong>Book-Built Issue Nuance (ICDR Link):</strong> In a 100% Book-Built public issue, underwriting is mandatory only for the portion not subscribed by QIBs (or to the extent of soft underwriting of bid applications), whereas in a Fixed Price issue, minimum subscription underwriting is crucial."
+          ],
+          hinglishExample:
+            "Underwriting ka matlab hota hai 'guarantee lena ki agar public ne IPO ke shares nahi kharide, toh bache hue shares hum kharid lenge!' Reg. 22 kehta hai ki Lead Manager ko khud bhi thodi guarantee leni padegi—total underwriting ka kam se kam 5% ya ₹25 Lakh (jo bhi kam ho)! Doosri taraf, Reg. 22B ek safety limit lagata hai: agar ek Merchant Banker ka Net Worth ₹10 Crore hai, toh woh saare IPOs ko milakar maximum ₹200 Crore (20 times of ₹10 Cr) tak ki hi underwriting guarantee le sakta hai—usse zyada liya toh agar IPO flop hua toh Merchant Banker diwaliya ho jayega!",
+          csTrap:
+            "Watch both numbers: Minimum underwriting in a managed issue [Reg. 22] = 5% of total underwriting commitment OR ₹25 Lakhs, whichever is LESS; Maximum aggregate underwriting across all issues [Reg. 22B] = 20 times Net Worth!"
+        },
+        {
+          id: "mb-ch3-acquisition-prohibition-15days",
+          chapter: "CH_III",
+          regBadge: "Regulation 26 & 27",
+          chapterTag: "Chapter III • Insider Trading Bar on Managed Issuers & 15-Day Share Disclosure",
+          title: "Prohibition on Acquiring Shares Using Unpublished Info [Reg. 26] & 15-Day Disclosure to SEBI [Reg. 27]",
+          statutoryText:
+            "Because a Merchant Banker possesses deep price-sensitive secrets of the issuer company it advises, Regulation 26 bars trading on unpublished information and Regulation 27 mandates reporting any share acquisitions within 15 days.",
+          bullets: [
+            "<strong>Prohibition on Acquisition of Shares [Reg. 26]:</strong> No Merchant Banker or any of its directors, partner, manager, or principal officer shall, either on their respective accounts or through their associates or relatives, enter into any transaction in securities of a body corporate on the basis of <strong>unpublished price sensitive information (UPSI)</strong> obtained during the course of any professional assignment in which it is engaged as a Merchant Banker.",
+            "<strong>Mandatory Disclosure of Share Acquisitions Within 15 Days [Reg. 27]:</strong> A Merchant Banker shall submit to SEBI complete particulars of any transaction for <strong>acquisition of securities of any body corporate whose issue is being managed by that Merchant Banker within 15 DAYS from the date of entering into such transaction</strong>! (Note: Complete particulars of any transaction for acquisition of securities made in pursuance of <strong>underwriting or market making obligations</strong> in accordance with ICDR Regulations are exempt from this 15-day reporting requirement).",
+            "<strong>Interplay with SEBI (PIT) Regulations, 2015:</strong> As a 'Fiduciary / Intermediary', every Merchant Banker must also maintain a Structured Digital Database (SDD), enforce a Code of Conduct under Schedule C of PIT Regulations, and maintain a Restricted List / Grey List of client companies."
+          ],
+          hinglishExample:
+            "Socho ek Merchant Banker 'QuickDeal Capital' ko kisi listed company ke Rights Issue ya Takeover ka kaam mila hai. Kaam karte waqt QuickDeal ke director ko pata chala ki company ko ek bada government contract milne wala hai! Kya woh director ya uska relative chupke se us company ke shares kharid sakta hai? Reg. 26 kehti hai—'Bilkul nahi, yeh illegal insider trading hai!' Aur agar Merchant Banker ne koi legitimate share transaction kiya bhi (underwriting ke alawa), toh 15 DIN ke andar SEBI ko poori report bhejni compulsory hai [Reg. 27]!",
+          csTrap:
+            "Remember the exact timeline in Reg. 27: Disclosure to SEBI of any acquisition of securities of a managed issuer must be made within 15 DAYS (excluding acquisitions made due to underwriting or market-making obligations)."
+        },
+        {
+          id: "mb-ch3-compliance-officer-grievances",
+          chapter: "CH_III",
+          regBadge: "Regulation 28, 28A & 28B",
+          chapterTag: "Chapter III • Disclosure to SEBI, Compliance Officer & Investor Grievance Redressal",
+          title: "Disclosures to SEBI [Reg. 28], Appointment of Compliance Officer [Reg. 28A] & Investor Grievances [Reg. 28B]",
+          statutoryText:
+            "Every Merchant Banker must designate an independent Compliance Officer who reports non-compliances directly to SEBI, and must resolve investor complaints promptly on the SEBI SCORES platform.",
+          bullets: [
+            "<strong>Mandatory Disclosures to SEBI [Reg. 28]:</strong> A Merchant Banker shall disclose to SEBI, as and when required, information including: (i) its responsibilities with regard to the management of the issue; (ii) any change in the information or particulars previously furnished which have a bearing on the certificate of registration granted to it; (iii) the names of the body corporates whose issues it has managed or has been associated with; (iv) the particulars relating to breach of the capital adequacy requirement (₹5 Crore net worth); and (v) particulars relating to its activities as manager, underwriter, consultant, or adviser to an issue.",
+            "<strong>Appointment of Compliance Officer [Reg. 28A]:</strong> (1) Every Merchant Banker shall appoint a <strong>Compliance Officer</strong> who shall be responsible for monitoring the compliance of the Act, rules and regulations, notifications, guidelines, instructions, etc. issued by SEBI or the Central Government, and for <strong>redressal of investors' grievances</strong>; (2) The Compliance Officer shall <strong>immediately and independently report to SEBI</strong> any non-compliance observed by him!",
+            "<strong>Redressal of Investor Grievances [Reg. 28B]:</strong> Every Merchant Banker shall redress investor grievances promptly, and in no case later than <strong>21 calendar days (under current SEBI SCORES 2.0 circular / 1 month under older clause)</strong> from the date of receipt of the grievance, and keep SEBI informed about the number, nature, and particulars of complaints received and redressed."
+          ],
+          hinglishExample:
+            "Har Merchant Banker ke office mein ek 'Compliance Officer' hota hai jo SEBI ka internal watchman hai [Reg. 28A]! Agar Merchant Banker ki team koi rule todti hai—jaise net worth ₹5 Crore se neeche gir gaya ya due diligence mein laparwahi hui—toh Compliance Officer ko kisi boss ki permission liye bina seedha aur turant SEBI ko report karna padta hai! Saath hi, agar kisi investor ne SCORES portal par complaint ki (jaise IPO refund nahi aaya), toh 21 din ke andar complaint solve karni hoti hai [Reg. 28B]!",
+          csTrap:
+            "Under Reg. 28A(2), the Compliance Officer has a statutory duty to report non-compliances 'immediately and independently' to SEBI—cannot be suppressed by the MD or Board!"
+        },
+        {
+          id: "mb-ch4-inspection-disciplinary",
+          chapter: "CH_IV",
+          regBadge: "Regulation 29 to 34",
+          chapterTag: "Chapter IV • SEBI Inspection, Surprise Audit, Obligations & Action on Report",
+          title: "Procedure for Inspection & Disciplinary Action [Reg. 29–34]: Notice vs. Surprise Inspection",
+          statutoryText:
+            "Chapter IV empowers SEBI to appoint inspecting authorities to examine the books, due diligence files, and investor complaint handling of a Merchant Banker—either after giving notice or via a surprise inspection without notice.",
+          bullets: [
+            "<strong>SEBI's Right to Inspect [Reg. 29]:</strong> SEBI may appoint one or more persons as Inspecting Authority to undertake inspection of the books of account, records, and documents of a Merchant Banker to ensure: (a) books are maintained as required; (b) provisions of SEBI Act, rules, and regulations are complied with; (c) investor complaints are properly redressed; and (d) affairs are conducted in the interest of investors and the securities market.",
+            "<strong>Notice Before Inspection vs. Surprise Inspection [Reg. 30]:</strong> Normally, SEBI shall give <strong>reasonable notice</strong> to the Merchant Banker before undertaking an inspection. <strong>EXCEPTION [Reg. 30(2)]:</strong> Where SEBI is satisfied that in the <strong>interest of the investors no such notice should be given</strong>, it may by an order in writing direct that the inspection be taken up <strong>WITHOUT SUCH NOTICE (Surprise Raid/Inspection)</strong>!",
+            "<strong>Obligations of Merchant Banker During Inspection [Reg. 31]:</strong> Every director, proprietor, partner, officer, and employee of the Merchant Banker must: (i) produce all books, accounts, and records in their custody/control; (ii) furnish statements and information relating to transactions within such time as required; (iii) allow reasonable access to premises; and (iv) give all assistance to the Inspecting Authority.",
+            "<strong>Inspection Report & Action [Reg. 32, 33 & 34]:</strong> The Inspecting Authority submits an Inspection Report to SEBI [Reg. 32]. SEBI communicates the findings to the Merchant Banker giving it an opportunity to make a representation/reply [Reg. 33], and after considering the reply, SEBI may take appropriate action including warning, monetary penalty, or suspension/cancellation of registration [Reg. 34]."
+          ],
+          hinglishExample:
+            "SEBI bilkul income-tax ya bank auditor ki tarah Merchant Banker ke office ki jaanch ('Inspection') kar sakti hai [Reg. 29]! Aam taur par SEBI pehle ek notice bhejti hai ki 'hum agle hafte inspection karne aa rahe hain.' Lekin agar SEBI ko shaq ho ki notice bhejte hi Merchant Banker files gayab kar dega ya data delete kar dega, toh investor interest mein SEBI bina kisi notice ke achanak ('Surprise Inspection') office pahunch sakti hai [Reg. 30(2)]! Aur inspection ke baad findings ki copy Merchant Banker ko dekar safai dene ka mauka diya jaata hai [Reg. 33].",
+          csTrap:
+            "Can SEBI conduct an inspection of a Merchant Banker WITHOUT giving prior notice? YES, under Regulation 30(2), by an order in writing if SEBI is satisfied that no notice should be given in the interest of investors!"
+        },
+        {
+          id: "mb-ch5-default-intermediaries-penalties",
+          chapter: "CH_V",
+          regBadge: "Regulation 35 & 36 + SEBI Act Sec. 15B, 15C, 15HB",
+          chapterTag: "Chapter V–VI • Action in Case of Default, Suspension/Cancellation & SEBI Act Monetary Penalties",
+          title: "Liability for Action in Case of Default [Reg. 35], Intermediaries Regulations & SEBI Act Penalties",
+          statutoryText:
+            "Any Merchant Banker who contravenes the Regulations, fails to maintain ₹5 Crore net worth, or submits false due diligence faces both regulatory action (suspension/cancellation) under the SEBI (Intermediaries) Regulations, 2008 and heavy monetary penalties under Chapter VIA of the SEBI Act, 1992.",
+          bullets: [
+            "<strong>Action in Case of Default [Reg. 35]:</strong> A Merchant Banker who contravenes any provisions of the SEBI Act, rules, or these Regulations shall be dealt with in the manner provided under the <strong>SEBI (Intermediaries) Regulations, 2008</strong> (which empowers SEBI to issue a warning/censure, prohibit taking up new assignments, suspend registration for a specified period, or permanently cancel the Certificate of Registration).",
+            "<strong>Section 15B of SEBI Act, 1992 (Failure to Enter into Agreement with Client/Issuer):</strong> Penalty of <strong>not less than ₹1 Lakh</strong>, which may extend to <strong>₹1 Lakh for each day</strong> during which such failure continues, subject to a maximum of <strong>₹1 Crore</strong>.",
+            "<strong>Section 15C of SEBI Act, 1992 (Failure to Redress Investors' Grievances):</strong> Penalty of <strong>not less than ₹1 Lakh</strong>, extendable to <strong>₹1 Lakh per day</strong>, subject to a maximum of <strong>₹1 Crore</strong>.",
+            "<strong>Section 15HB of SEBI Act, 1992 (Residual / General Penalty for Contravention of Regulations — e.g., defective due diligence or violating Reg. 21A):</strong> Penalty of <strong>not less than ₹1 Lakh</strong>, which may extend up to <strong>₹1 Crore</strong>.",
+            "<strong>Section 11B & 11(4) Directions:</strong> SEBI can also debar a defaulting Merchant Banker and its Principal Officer / directors from accessing the securities market or handling any new issue assignments for specified years."
+          ],
+          hinglishExample:
+            "Agar kisi Merchant Banker ne bina agreement sign kiye IPO manage kiya, toh SEBI Act Section 15B ke तहत ₹1 Lakh se lekar ₹1 Crore tak ka fine lag sakta hai! Agar investors ki complaints time par solve nahi ki, toh Section 15C mein bhi ₹1 Lakh se ₹1 Crore tak fine! Aur agar due diligence mein laparwahi ki ya Reg. 21A toda, toh Section 15HB mein ₹1 Crore tak fine PLUS SEBI (Intermediaries) Regulations ke तहत registration suspend ya cancel bhi ho sakta hai [Reg. 35]!",
+          csTrap:
+            "Memorize the SEBI Act Section 15B / 15C / 15HB floor and ceiling: Minimum ₹1 Lakh in all three, and Maximum ₹1 Crore (with ₹1 Lakh/day continuing penalty under 15B and 15C)!"
+        },
+        {
+          id: "mb-schedules-overview",
+          chapter: "CH_V",
+          regBadge: "Schedules I, II, III & IV",
+          chapterTag: "Schedules I–IV • Forms A & B, Fee Structure, Code of Conduct & Agreement Contents",
+          title: "Complete Guide to Schedules I, II, III & IV of SEBI (Merchant Bankers) Regulations, 1992",
+          statutoryText:
+            "The four Schedules attached to the 1992 Regulations provide the operational forms, fee payment cycle, ethical code of conduct, and mandatory clauses of the issuer-merchant banker agreement.",
+          bullets: [
+            "<strong>Schedule I (Forms):</strong> Contains <strong>Form A</strong> (Application for Grant of Certificate of Registration as Merchant Banker—requiring details of directors, infrastructure, 2 experienced personnel, ₹5 Cr net worth CA certificate, and associate companies) and <strong>Form B</strong> (Certificate of Registration granted by SEBI).",
+            "<strong>Schedule II (Fees — Application, Registration & 3-Year Recurring Fee):</strong> (1) <strong>Application Fee:</strong> ₹50,000 (non-refundable, paid with Form A); (2) <strong>Registration Fee (Category I):</strong> ₹20 Lakhs (paid within 15 days of receipt of intimation from SEBI); (3) <strong>Recurring Fee (to keep permanent registration in force):</strong> ₹9 Lakhs payable <strong>every 3 YEARS</strong> (paid 15 days before expiry of every 3-year block from the date of grant of permanent registration); (4) Late payment attracts interest @ 15% p.a. and potential suspension.",
+            "<strong>Schedule III (Code of Conduct — 21 Clauses):</strong> Detailed ethical standards covering investor protection, integrity, due diligence, conflict of interest, non-circulation of unauthenticated rumors, confidentiality, and Chinese walls.",
+            "<strong>Schedule IV (Contents of Agreement Between Lead Merchant Banker & Issuer):</strong> Mandatory clauses covering issuer's obligation to furnish complete and accurate information, Lead Manager's access to records, underwriting/marketing terms, post-issue allotment/refund responsibilities, and fee/indemnity terms."
+          ],
+          hinglishExample:
+            "Charon Schedules ko ek line mein yaad rakho: Schedule I = Forms (Form A mein apply karo, Form B mein license pao); Schedule II = Fees (Apply karte waqt ₹50,000, license milte waqt ₹20 Lakh, aur phir har 3 saal mein license zinda rakhne ke liye ₹9 Lakh recurring fee!); Schedule III = Code of Conduct (imaandari aur Chinese walls ke 21 rules); aur Schedule IV = Issuer aur Merchant Banker ke beech ke Agreement ke zaroori points!",
+          csTrap:
+            "Watch the recurring fee cycle in Schedule II: Even though registration is permanent (Reg. 8A), the Merchant Banker must pay ₹9 Lakhs every 3 YEARS to keep the registration active!"
+        },
+        {
+          id: "mb-due-diligence-icdr-sast-link",
+          chapter: "CH_III",
+          regBadge: "Reg. 13, 20 & ICDR / SAST / Delisting Interplay",
+          chapterTag: "Chapter III • Practical CS Role: Merchant Banker Across IPO, Takeover, Buy-Back & Delisting",
+          title: "Cross-Regulation Role of a Category I Merchant Banker Across ICDR, SAST, Buy-Back, Delisting & SBEB",
+          statutoryText:
+            "In CS Professional case studies, a Category I Merchant Banker acts as the central statutory gatekeeper across almost every major corporate capital-market transaction.",
+          bullets: [
+            "<strong>Under SEBI (ICDR) Regulations, 2018 (IPO / FPO / Rights / QIP):</strong> Acts as Book Running Lead Manager (BRLM), conducts legal & financial due diligence, files DRHP/RHP with SEBI, issues Due Diligence Certificates, manages anchor book & price discovery, and ensures T+3 listing.",
+            "<strong>Under SEBI (SAST) Regulations, 2011 (Takeover Open Offer):</strong> Appointed as Manager to the Open Offer BEFORE making the Public Announcement (PA), verifies financial resources of the Acquirer, opens & operates the Escrow Account (Reg. 17), files Draft Letter of Offer (DLoF), and certifies completion of open offer obligations.",
+            "<strong>Under SEBI (Delisting of Equity Shares) Regulations, 2021:</strong> Appointed as Manager to the Delisting Offer, conducts Reverse Book Building (RBB) / Fixed Price delisting compliance, certifies floor price / book value, and verifies escrow funding.",
+            "<strong>Under SEBI (Buy-Back of Securities) Regulations, 2018:</strong> Appointed as Manager to the Buy-Back, verifies post-buyback debt-equity ratio (2:1) and 25% capital+reserves limit, manages escrow, and oversees extinguishment of bought-back shares.",
+            "<strong>Under SEBI (SBEB & SE) Regulations, 2021:</strong> Certifies that the Registered Valuer's valuation of IPR/know-how/value addition for Sweat Equity Shares is in accordance with relevant accounting standards (Reg. 34(3))."
+          ],
+          hinglishExample:
+            "CS exam mein ek golden rule yaad rakhna: Jab bhi koi company IPO laaye (ICDR), Open Offer kare (SAST), Delisting kare (Delisting Reg.), Buy-back kare (Buy-back Reg.), ya Sweat Equity ka IPR accounting certify karwaye (SBEB Reg.)—har jagah ek SEBI-registered Category I Merchant Banker ko appoint karna compulsory hota hai!",
+          csTrap:
+            "In SAST Takeover Open Offers, the Manager to the Open Offer CANNOT be an associate of the Acquirer or Target Company—mirroring the conflict-of-interest independence principle of Reg. 21A!"
+        }
+      ];
+
+      /* =========================================================================
+         4 COMPREHENSIVE COMPARISON MATRICES & TIMELINES
+         ========================================================================= */
+      const categoriesMatrix = [
+        {
+          category: "Category I [Reg. 3(2)(a)]",
+          permittedActivities: "ALL Issue Management activities: Lead Manager / BRLM (preparation of prospectus/offer document, financial structuring, tie-up of financiers, allotment, refund), Co-Manager, Underwriter, Advisor, Consultant, Portfolio Manager, Manager to Open Offer / Buy-Back / Delisting",
+          leadManagerRight: "YES — ONLY Category I can act as Lead Manager / BRLM",
+          minNetWorth: "₹5 Crores (Reg. 7)"
+        },
+        {
+          category: "Category II [Reg. 3(2)(b)]",
+          permittedActivities: "Advisor, Consultant, Co-Manager, Underwriter, or Portfolio Manager ONLY",
+          leadManagerRight: "NO — Cannot act as Lead Manager (can act as Co-Manager)",
+          minNetWorth: "₹50 Lakhs (erstwhile; SEBI moving to unified Cat I framework)"
+        },
+        {
+          category: "Category III [Reg. 3(2)(c)]",
+          permittedActivities: "Underwriter, Advisor, or Consultant to an issue ONLY",
+          leadManagerRight: "NO — Cannot act as Lead Manager or Co-Manager",
+          minNetWorth: "₹20 Lakhs (erstwhile; being phased out)"
+        },
+        {
+          category: "Category IV [Reg. 3(2)(d)]",
+          permittedActivities: "Advisor or Consultant to an issue ONLY",
+          leadManagerRight: "NO — Cannot underwrite, co-manage, or lead-manage",
+          minNetWorth: "Nil (erstwhile; being phased out)"
+        }
+      ];
+
+      const financialThresholdsMatrix = [
+        {
+          parameter: "Minimum Capital Adequacy / Net Worth (Category I) [Reg. 7]",
+          limitOrRule: "Minimum ₹5 Crores (Rupees Five Crores) at all times",
+          remarks: "Paid-up capital + free reserves minus accumulated losses & deferred expenditure; monitored via half-yearly results"
+        },
+        {
+          parameter: "Minimum Qualified Personnel [Reg. 6(b)]",
+          limitOrRule: "Minimum 2 experienced / qualified persons in employment",
+          remarks: "Must possess professional qualification & experience in finance, law, accountancy, or business management"
+        },
+        {
+          parameter: "Minimum Underwriting Obligation in Managed Issue [Reg. 22]",
+          limitOrRule: "5% of total underwriting commitment OR ₹25 Lakhs, whichever is LESS",
+          remarks: "Applies to Category I Lead Manager; if unable, must arrange underwriting to that extent by registered underwriter"
+        },
+        {
+          parameter: "Maximum Aggregate Underwriting Ceiling [Reg. 22B]",
+          limitOrRule: "Maximum 20 TIMES (20x) of Net Worth across all issues",
+          remarks: "Prevents over-exposure of Merchant Banker's balance sheet to issue devolvement"
+        },
+        {
+          parameter: "Disclosure of Share Acquisitions in Managed Issuer [Reg. 27]",
+          limitOrRule: "Within 15 DAYS from entering into transaction",
+          remarks: "Exempt if shares are acquired pursuant to underwriting or market-making obligations"
+        },
+        {
+          parameter: "Preservation of Books & Due Diligence Records [Reg. 16]",
+          limitOrRule: "Minimum 5 YEARS",
+          remarks: "Balance sheet, P&L, auditor report, financial position statement, and issue due diligence records"
+        }
+      ];
+
+      const conflictMatrix = [
+        {
+          ruleArea: "General 'Associate' Definition [Reg. 2(1)(a)]",
+          threshold: "≥ 20% voting rights OR direct/indirect common control OR relative of director/promoter",
+          legalImpact: "Used for general disclosures and identifying group relationships in Form A and offer documents"
+        },
+        {
+          ruleArea: "Lead Manager Associate Ban [Reg. 21A(1) & Explanation]",
+          threshold: "≥ 15% voting power between Issuer & MB OR control OR any common non-independent director",
+          legalImpact: "BARRED from acting as Lead Manager; can act ONLY for marketing or underwriting with full disclosures"
+        },
+        {
+          ruleArea: "NBFC Registration Prohibition [Reg. 6(a)]",
+          threshold: "Any NBFC under Sec. 45-I(f) of RBI Act, 1934 (except RBI-registered Primary Dealer)",
+          legalImpact: "Ineligible for registration as a Merchant Banker to prevent lending vs. issue-management conflicts"
+        },
+        {
+          ruleArea: "Non-Securities Business Bar [Reg. 13A]",
+          threshold: "All non-securities businesses (except Banks & Public Financial Institutions)",
+          legalImpact: "Must ring-fence / hive off unregulated or non-securities activities into a separate legal entity"
+        },
+        {
+          ruleArea: "Insider Trading / UPSI Prohibition [Reg. 26]",
+          threshold: "Any transaction by MB, directors, partners, managers, principal officer, associates, or relatives",
+          legalImpact: "Strictly prohibited from trading in securities of client issuer using unpublished information"
+        }
+      ];
+
+      const feesPenaltiesMatrix = [
+        {
+          item: "Application Fee [Schedule II — Form A]",
+          amountOrTimeline: "₹50,000 (Non-refundable)",
+          consequenceOrNotes: "Payable along with Form A application for registration"
+        },
+        {
+          item: "Registration Fee (Category I) [Schedule II]",
+          amountOrTimeline: "₹20 Lakhs (within 15 days of SEBI intimation)",
+          consequenceOrNotes: "Upon payment, SEBI grants permanent Certificate of Registration in Form B"
+        },
+        {
+          item: "Recurring Fee (Category I) [Schedule II]",
+          amountOrTimeline: "₹9 Lakhs every 3 YEARS",
+          consequenceOrNotes: "Payable 15 days before expiry of every 3-year block; late payment attracts 15% p.a. interest"
+        },
+        {
+          item: "Rectification of Auditor's Report Deficiencies [Reg. 17]",
+          amountOrTimeline: "Within 2 MONTHS from date of Auditor's Report",
+          consequenceOrNotes: "Must rectify deficiencies and report steps taken to SEBI"
+        },
+        {
+          item: "Investor Grievance Redressal [Reg. 28B / SCORES]",
+          amountOrTimeline: "Within 21 calendar days (prompt redressal)",
+          consequenceOrNotes: "Failure attracts ₹1 Lakh to ₹1 Crore penalty under Section 15C of SEBI Act"
+        },
+        {
+          item: "Failure to Enter Agreement / General Default [Sec. 15B & 15HB]",
+          amountOrTimeline: "Minimum ₹1 Lakh up to ₹1 Crore (+ ₹1 Lakh/day under 15B)",
+          consequenceOrNotes: "Plus suspension or cancellation under SEBI (Intermediaries) Regulations, 2008 [Reg. 35]"
+        }
+      ];
+
+      /* =========================================================================
+         22 ACTIVE-RECALL FLASHCARDS (HIGH-YIELD EXAM NUMBERS & RULES)
+         ========================================================================= */
+      const flashcardsData = [
+        {
+          id: "mb-fc-1",
+          badge: "Reg. 2(1)(d) • Principal Officer",
+          question: "Who is a 'Principal Officer' under SEBI (Merchant Bankers) Regulations, 1992?",
+          answer: "An employee of the Merchant Banker who has been designated as such by the Merchant Banker and is responsible for the decisions and operations of the Merchant Banker."
+        },
+        {
+          id: "mb-fc-2",
+          badge: "Reg. 3(2) • Lead Manager Eligibility",
+          question: "Which Category of Merchant Banker is legally permitted to act as Lead Manager / BRLM to a public issue, open offer, or buy-back?",
+          answer: "ONLY a Category I Merchant Banker. Category II can at most act as co-manager/underwriter/advisor; Category III as underwriter/advisor; and Category IV only as advisor/consultant."
+        },
+        {
+          id: "mb-fc-3",
+          badge: "Reg. 6(a) • NBFC Prohibition",
+          question: "Can a Non-Banking Financial Company (NBFC) be registered as a Merchant Banker under Regulation 6(a)?",
+          answer: "NO. Regulation 6(a) mandates that the applicant must be a Body Corporate OTHER THAN an NBFC (exception: a Primary Dealer registered with RBI)."
+        },
+        {
+          id: "mb-fc-4",
+          badge: "Reg. 6(b) • Minimum Manpower",
+          question: "What is the minimum number of experienced/qualified persons a Merchant Banker must employ under Regulation 6(b)?",
+          answer: "A minimum of TWO (2) persons who have the experience to conduct the business of a Merchant Banker."
+        },
+        {
+          id: "mb-fc-5",
+          badge: "Reg. 7 • Capital Adequacy",
+          question: "What is the minimum Net Worth (capital adequacy) required for a Category I Merchant Banker under Regulation 7?",
+          answer: "Not less than ₹5 Crores (Rupees Five Crores), maintained on a continuous basis."
+        },
+        {
+          id: "mb-fc-6",
+          badge: "Reg. 9A • Change in Control",
+          question: "What must a registered Merchant Banker obtain before undergoing a change in control?",
+          answer: "Prior approval of SEBI under Regulation 9A(a) before effecting any change in control."
+        },
+        {
+          id: "mb-fc-7",
+          badge: "Reg. 13A • Business Restriction",
+          question: "Which entities are exempt from Regulation 13A's prohibition against carrying on any business other than in the securities market?",
+          answer: "A Bank or a Public Financial Institution (PFI). All other registered Merchant Bankers cannot carry on any business outside the securities market."
+        },
+        {
+          id: "mb-fc-8",
+          badge: "Reg. 15 • Financial Reporting",
+          question: "How frequently must a Merchant Banker furnish unaudited financial results to SEBI to monitor capital adequacy?",
+          answer: "Half-yearly unaudited financial results under Regulation 15."
+        },
+        {
+          id: "mb-fc-9",
+          badge: "Reg. 16 • Record Preservation",
+          question: "For how many years must a Merchant Banker preserve its books of account, auditor reports, and due diligence records?",
+          answer: "For a minimum period of 5 YEARS under Regulation 16."
+        },
+        {
+          id: "mb-fc-10",
+          badge: "Reg. 17 • Auditor Report Deficiencies",
+          question: "Within what period must a Merchant Banker rectify deficiencies pointed out in its Auditor's Report and inform SEBI?",
+          answer: "Within 2 MONTHS from the date of the Auditor's Report under Regulation 17."
+        },
+        {
+          id: "mb-fc-11",
+          badge: "Reg. 18 & 19 • Agreements & Multiple BRLMs",
+          question: "What document must be filed with SEBI when more than one Lead Merchant Banker manages an issue?",
+          answer: "A Statement of Responsibilities clearly demarcating the rights, obligations, and responsibilities of each Lead Manager (along with executing a mandatory agreement with the issuer under Reg. 18)."
+        },
+        {
+          id: "mb-fc-12",
+          badge: "Reg. 21A • Associate Lead Manager Ban",
+          question: "When is a Merchant Banker deemed an 'Associate' of the issuer under Regulation 21A, and what is the consequence?",
+          answer: "When either holds ≥15% voting power in the other, or exercises control, or has a common non-independent director. It is BARRED from acting as Lead Manager (can only do marketing or underwriting with disclosures)."
+        },
+        {
+          id: "mb-fc-13",
+          badge: "Reg. 22 • Minimum Underwriting",
+          question: "What is the minimum underwriting obligation a Category I Lead Manager must accept in every managed issue?",
+          answer: "5% of the total underwriting commitment OR ₹25 Lakhs, whichever is LESS (or arrange underwriting to that extent by a registered underwriter)."
+        },
+        {
+          id: "mb-fc-14",
+          badge: "Reg. 22B • Maximum Underwriting Cap",
+          question: "What is the maximum ceiling on total underwriting obligations of a Merchant Banker across all issues at any point in time?",
+          answer: "Not exceeding 20 TIMES (20x) of its Net Worth under Regulation 22B."
+        },
+        {
+          id: "mb-fc-15",
+          badge: "Reg. 26 • Insider Trading Ban",
+          question: "Can a director or relative of a Merchant Banker buy shares of a client company based on unpublished information gained during an assignment?",
+          answer: "NO. Regulation 26 strictly prohibits the Merchant Banker, its directors, partners, managers, principal officer, associates, or relatives from trading on unpublished information obtained during any assignment."
+        },
+        {
+          id: "mb-fc-16",
+          badge: "Reg. 27 • 15-Day Acquisition Disclosure",
+          question: "Within how many days must a Merchant Banker report to SEBI any acquisition of securities of a body corporate whose issue it is managing?",
+          answer: "Within 15 DAYS from the date of entering into such transaction (excluding acquisitions made pursuant to underwriting or market-making obligations)."
+        },
+        {
+          id: "mb-fc-17",
+          badge: "Reg. 28A • Compliance Officer Duty",
+          question: "To whom and how must the Compliance Officer of a Merchant Banker report any observed non-compliance?",
+          answer: "The Compliance Officer must report any observed non-compliance IMMEDIATELY AND INDEPENDENTLY to SEBI under Regulation 28A(2)."
+        },
+        {
+          id: "mb-fc-18",
+          badge: "Reg. 30(2) • Surprise Inspection",
+          question: "When can SEBI conduct an inspection of a Merchant Banker WITHOUT giving prior notice?",
+          answer: "Under Regulation 30(2), by an order in writing, where SEBI is satisfied that in the interest of investors no such notice should be given."
+        },
+        {
+          id: "mb-fc-19",
+          badge: "Schedule I • Forms A & B",
+          question: "What are Form A and Form B under Schedule I of SEBI (Merchant Bankers) Regulations, 1992?",
+          answer: "Form A is the Application for Grant of Certificate of Registration as a Merchant Banker; Form B is the Certificate of Registration granted by SEBI."
+        },
+        {
+          id: "mb-fc-20",
+          badge: "Schedule II • Fee Structure",
+          question: "What are the Application Fee, Registration Fee, and Recurring Fee for a Category I Merchant Banker under Schedule II?",
+          answer: "Application Fee = ₹50,000; Registration Fee = ₹20 Lakhs; Recurring Fee = ₹9 Lakhs payable every 3 YEARS."
+        },
+        {
+          id: "mb-fc-21",
+          badge: "SEBI Act Sec. 15B • Agreement Default Penalty",
+          question: "What is the monetary penalty under Section 15B of the SEBI Act if a Merchant Banker fails to enter into an agreement with its client/issuer?",
+          answer: "Minimum ₹1 Lakh, extendable to ₹1 Lakh per day during which failure continues, up to a maximum of ₹1 Crore."
+        },
+        {
+          id: "mb-fc-22",
+          badge: "Reg. 35 • Disciplinary Action",
+          question: "Under which Regulations are suspension or cancellation proceedings conducted against a defaulting Merchant Banker?",
+          answer: "Under the SEBI (Intermediaries) Regulations, 2008 as provided in Regulation 35."
+        }
+      ];
+
+      /* =========================================================================
+         15 CS PROFESSIONAL SCENARIO MCQS WITH EASY HINGLISH EXPLANATIONS
+         ========================================================================= */
+      const quizData = [
+        {
+          id: "mb-q1",
+          tag: "Reg. 6(a) • NBFC Eligibility Bar",
+          scenario: "FinServe Credit Ltd., a deposit-taking Non-Banking Financial Company (NBFC) registered with the RBI having a net worth of ₹120 Crores, applies to SEBI in Form A for registration as a Category I Merchant Banker.",
+          question: "Should SEBI grant registration to FinServe Credit Ltd. under Regulation 6(a)?",
+          options: [
+            "Yes, because its net worth of ₹120 Crores far exceeds the ₹5 Crore minimum requirement",
+            "No, because Regulation 6(a) requires the applicant to be a Body Corporate OTHER THAN an NBFC (only an RBI-registered Primary Dealer is exempted)",
+            "Yes, if it registers as a Category II Merchant Banker instead",
+            "Yes, after obtaining a No-Objection Certificate from the Ministry of Corporate Affairs"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Chahe NBFC ke paas ₹120 Crore ho, Reg. 6(a) saaf kehta hai ki applicant ek Body Corporate hona chahiye OTHER THAN an NBFC (sirf RBI-registered Primary Dealer ko chhoot hai)—isliye SEBI application reject kar degi!"
+        },
+        {
+          id: "mb-q2",
+          tag: "Reg. 3(2) • Categories I to IV",
+          scenario: "Horizon Advisory Pvt. Ltd. holds a valid Certificate of Registration as a Category II Merchant Banker. MegaInfra Ltd. wants to appoint Horizon Advisory Pvt. Ltd. as the sole Book Running Lead Manager (BRLM) for its ₹600 Crore Main Board IPO.",
+          question: "Can Horizon Advisory Pvt. Ltd. accept appointment as Lead Manager / BRLM to the IPO?",
+          options: [
+            "Yes, Category II Merchant Bankers can manage IPOs up to ₹1,000 Crores",
+            "No, ONLY a Category I Merchant Banker can act as Lead Manager / BRLM to an issue; a Category II Merchant Banker can at most act as Co-Manager, Underwriter, Advisor, or Consultant",
+            "Yes, if it enters into a Schedule IV agreement with the issuer",
+            "Yes, provided it underwrites 10% of the issue"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: IPO, FPO, Open Offer, Buy-back ya Delisting ka Lead Manager / BRLM sirf Category I Merchant Banker hi ban sakta hai! Category II wala sirf Co-Manager, Underwriter ya Advisor ban sakta hai."
+        },
+        {
+          id: "mb-q3",
+          tag: "Reg. 21A • Associate Lead Manager Restriction",
+          scenario: "Apex Capital Ltd. (a Category I Merchant Banker) holds 16% of the voting equity share capital of SolarGrid Ltd. SolarGrid Ltd. proposes appointing Apex Capital Ltd. as the Lead Manager for its upcoming Rights Issue.",
+          question: "What is the legal position under Regulation 21A?",
+          options: [
+            "Permissible, because associate restriction applies only when shareholding reaches 26%",
+            "Barred from acting as Lead Manager (since ≥15% voting power makes Apex Capital an 'Associate' of SolarGrid under Reg. 21A Explanation); however, Apex Capital may act solely for marketing or underwriting with full disclosures",
+            "Completely barred from any association whatsoever, including underwriting",
+            "Permissible if approved by an Ordinary Resolution of SolarGrid Ltd."
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 21A ke Explanation mein khas taur par ≥15% voting power ki limit di gayi hai! Kyunki Apex Capital ke paas SolarGrid ke 16% shares hain, woh Lead Manager nahi ban sakta—haan, proper disclosure ke saath sirf marketing ya underwriting kar sakta hai!"
+        },
+        {
+          id: "mb-q4",
+          tag: "Reg. 22 & 22B • Underwriting Minimum & Maximum",
+          scenario: "Crestline Merchant Bankers Ltd. (Category I, Net Worth = ₹15 Crores) is the sole Lead Manager to a fixed-price public issue where the total underwriting commitment is ₹40 Crores.",
+          question: "What is Crestline's minimum underwriting obligation for this issue [Reg. 22] and its overall maximum underwriting cap across all issues [Reg. 22B]?",
+          options: [
+            "Minimum ₹2 Crores (5% of ₹40 Cr); Maximum ₹150 Crores (10x Net Worth)",
+            "Minimum ₹25 Lakhs (being LESSER of 5% of ₹40 Cr = ₹2 Cr, OR ₹25 Lakhs); Maximum ₹300 Crores (20x Net Worth of ₹15 Cr)",
+            "Minimum ₹25 Lakhs; Maximum ₹75 Crores (5x Net Worth)",
+            "Minimum ₹50 Lakhs; Maximum ₹300 Crores"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Do formulas lagao: (1) Reg. 22 Minimum Underwriting = 5% of ₹40 Cr (₹2 Crore) ya ₹25 Lakh—jo bhi KAM ('whichever is less') ho = ₹25 Lakh! (2) Reg. 22B Maximum Total Underwriting = 20 times of ₹15 Cr Net Worth = ₹300 Crore!"
+        },
+        {
+          id: "mb-q5",
+          tag: "Reg. 13A • Prohibition on Non-Securities Business",
+          scenario: "Vanguard Capital Ltd., a corporate Category I Merchant Banker (not a Bank or PFI), plans to launch a real-estate advisory and luxury hospitality consultancy division within the same company.",
+          question: "Is this permissible under Regulation 13A?",
+          options: [
+            "Yes, if separate accounting books are maintained within the same company",
+            "No, Regulation 13A prohibits any Merchant Banker (other than a Bank or PFI) from carrying on any business other than in the securities market",
+            "Yes, up to 25% of annual revenue",
+            "Yes, with prior approval of the Registrar of Companies"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 13A ke तहत Bank ya PFI ke alawa koi bhi Merchant Banker securities market ke bahar koi aur business nahi kar sakta—chahe alag books hi kyun na rakhe!"
+        },
+        {
+          id: "mb-q6",
+          tag: "Reg. 27 • 15-Day Share Acquisition Reporting",
+          scenario: "BlueStar Merchant Bankers Ltd. is managing the FPO of Zenith Alloys Ltd. During the assignment, BlueStar acquires 10,000 equity shares of Zenith Alloys Ltd. on its proprietary account (NOT pursuant to underwriting or market-making obligations) on May 1, 2026.",
+          question: "What compliance obligation is triggered under Regulation 27?",
+          options: [
+            "No reporting required since proprietary investment is permitted",
+            "BlueStar must submit complete particulars of the acquisition to SEBI within 15 DAYS from May 1, 2026 (i.e., on or before May 16, 2026)",
+            "Report within 48 hours to the Stock Exchange only",
+            "Report in the next Annual Report"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Jis company ka issue manage kar rahe ho, uske shares agar underwriting/market-making ke alawa kharide gaye hain, toh transaction ki date se 15 DIN ke andar SEBI ko poori details deni padti hain [Reg. 27]!"
+        },
+        {
+          id: "mb-q7",
+          tag: "Reg. 16 & 17 • Books Preservation & Auditor Report",
+          scenario: "During a statutory audit of Prime Securities Ltd. (a Merchant Banker), the Statutory Auditor highlights serious deficiencies in pre-issue due diligence documentation in the Auditor's Report dated June 10, 2026.",
+          question: "Within what period must Prime Securities Ltd. rectify the deficiencies and inform SEBI under Regulation 17, and how long must it preserve those records under Regulation 16?",
+          options: [
+            "Rectify within 30 days; preserve records for 3 years",
+            "Rectify within 2 MONTHS from the date of the Auditor's Report (by August 10, 2026) and inform SEBI; preserve books and records for a minimum of 5 YEARS",
+            "Rectify within 6 months; preserve records for 8 years",
+            "Rectify before next AGM; preserve records for 2 years"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Auditor's Report ki date se 2 MAHINE ke andar galtiyan sudhar kar SEBI ko batana padta hai [Reg. 17], aur books & due diligence records kam se kam 5 SAAL tak sambhal kar rakhne hote hain [Reg. 16]!"
+        },
+        {
+          id: "mb-q8",
+          tag: "Reg. 28A • Compliance Officer Independence",
+          scenario: "Mr. Rao, the Compliance Officer of Sterling Merchant Bankers Ltd., discovers that the company's net worth has fallen from ₹5.2 Crores to ₹4.1 Crores due to proprietary trading losses. The Managing Director instructs Mr. Rao to wait for 3 months until fresh capital is infused before informing SEBI.",
+          question: "What is Mr. Rao's statutory duty under Regulation 28A(2)?",
+          options: [
+            "Follow the Managing Director's instruction and wait 3 months",
+            "Immediately and independently report the non-compliance (breach of ₹5 Crore net worth requirement) to SEBI without waiting for MD approval",
+            "Report only to the Audit Committee at the next quarterly meeting",
+            "Resign from the company without informing SEBI"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 28A(2) ke तहत Compliance Officer ki yeh direct statutory duty hai ki koi bhi non-compliance dekhte hi turant aur independently ('immediately and independently') SEBI ko report kare—MD usko rok nahi sakta!"
+        },
+        {
+          id: "mb-q9",
+          tag: "Reg. 30(2) • Surprise Inspection Without Notice",
+          scenario: "SEBI receives credible intelligence that a Merchant Banker is fabricating due diligence files for an upcoming SME IPO and may destroy records if tipped off. SEBI issues a written order directing an Inspecting Authority to enter the premises immediately without prior notice.",
+          question: "Is this surprise inspection without prior notice legally valid under Regulation 30?",
+          options: [
+            "Invalid; SEBI must always give at least 7 days' prior written notice",
+            "Valid; under Regulation 30(2), SEBI may by an order in writing direct inspection WITHOUT notice if satisfied that no notice should be given in the interest of investors",
+            "Invalid unless accompanied by a High Court warrant",
+            "Valid only during annual audit months"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Normal cases mein SEBI notice deti hai, lekin agar investor interest mein lagta hai ki notice dene se records gayab ho jayenge, toh Reg. 30(2) ke तहत SEBI written order pass karke bina notice ke Surprise Inspection kar sakti hai!"
+        },
+        {
+          id: "mb-q10",
+          tag: "Schedule II • Fee Payment Structure",
+          scenario: "Nova Capital Ltd. receives intimation from SEBI that its Category I Merchant Banker registration is approved. It pays the initial registration fee and receives Form B.",
+          question: "What are the initial Registration Fee and subsequent Recurring Fee payable by Nova Capital Ltd. under Schedule II?",
+          options: [
+            "₹10 Lakhs registration fee; ₹5 Lakhs recurring fee every 5 years",
+            "₹20 Lakhs registration fee (within 15 days of intimation); ₹9 Lakhs recurring fee payable every 3 YEARS to keep registration in force",
+            "₹25 Lakhs one-time fee with zero recurring fee",
+            "₹5 Lakhs registration fee; ₹2 Lakhs annual fee"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Schedule II ke exact numbers yaad rakho: Application Fee = ₹50,000; Registration Fee = ₹20 Lakh; aur permanent registration ko active rakhne ke liye har 3 SAAL mein ₹9 Lakh recurring fee!"
+        },
+        {
+          id: "mb-q11",
+          tag: "SEBI Act Section 15B • Missing Agreement Penalty",
+          scenario: "A Category I Merchant Banker commences pre-issue management and filing work for a Rights Issue without executing a formal written agreement with the issuer company as mandated by Regulation 18.",
+          question: "What monetary penalty is attracted under Section 15B of the SEBI Act, 1992 for failure to enter into an agreement with a client?",
+          options: [
+            "Fixed flat penalty of ₹10,000",
+            "Not less than ₹1 Lakh, extendable to ₹1 Lakh for each day during which failure continues, subject to a maximum of ₹1 Crore",
+            "Maximum ₹5 Lakhs",
+            "No monetary penalty; only warning letter"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: SEBI Act Section 15B seedha kehta hai ki client/issuer ke saath agreement kiye bina kaam shuru karne par minimum ₹1 Lakh se lekar ₹1 Lakh per day (maximum ₹1 Crore tak) ka penalty lag sakta hai!"
+        },
+        {
+          id: "mb-q12",
+          tag: "Reg. 6(b) • Minimum Experienced Manpower",
+          scenario: "A newly incorporated company with ₹8 Crore net worth employs only ONE qualified Chartered Accountant with 10 years of IPO experience and applies for Category I Merchant Banker registration.",
+          question: "Does the company satisfy the manpower eligibility condition under Regulation 6(b)?",
+          options: [
+            "Yes, one senior experienced person is sufficient",
+            "No, Regulation 6(b) strictly requires a minimum of TWO (2) persons in employment having experience to conduct the business of a Merchant Banker",
+            "Yes, if the net worth exceeds ₹5 Crores",
+            "No, minimum 5 experienced persons are required"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 6(b) mein kam se kam DO (2) experienced/qualified persons ka employment compulsory hai—ek senior person hone se eligibility poori nahi hoti!"
+        },
+        {
+          id: "mb-q13",
+          tag: "Reg. 19 • Multiple Lead Managers",
+          scenario: "Four Category I Merchant Bankers are jointly appointed as Book Running Lead Managers (BRLMs) to a ₹3,500 Crore IPO. During post-issue allotment delays, two BRLMs claim they were responsible only for roadshows and not for allotment.",
+          question: "Which statutory document submitted to SEBI with the DRHP governs the exact allocation of duties among multiple Lead Managers under Regulation 19?",
+          options: [
+            "A verbal understanding recorded in Board minutes",
+            "The Statement of Responsibilities demarcating the rights, obligations, and responsibilities of each Lead Manager submitted to SEBI",
+            "The Articles of Association of the issuer",
+            "The Escrow Bank Agreement"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Jab ek se zyada Lead Managers hote hain, toh DRHP ke saath hi SEBI ko ek 'Statement of Responsibilities' dena padta hai [Reg. 19] jismein har BRLM ki exact duty likhi hoti hai!"
+        },
+        {
+          id: "mb-q14",
+          tag: "Reg. 9A • Prior Approval for Change in Control",
+          scenario: "Promoters holding 70% equity in Sovereign Merchant Bankers Ltd. agree to sell their entire 70% stake to a foreign private equity fund, transferring management control, and plan to inform SEBI 30 days after closing the share transfer.",
+          question: "Is post-facto intimation to SEBI compliant with Regulation 9A?",
+          options: [
+            "Yes, intimation within 30 days is sufficient",
+            "No, Regulation 9A(a) mandates obtaining PRIOR APPROVAL of SEBI before effecting any change in control of a registered Merchant Banker",
+            "Yes, if net worth remains above ₹5 Crores",
+            "Only ROC approval is required"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 9A(a) ke तहत Merchant Banker ka 'Control' badalne se PEHLE SEBI ki prior approval lena mandatory hai—baad mein inform karne se registration khatre mein pad jayega!"
+        },
+        {
+          id: "mb-q15",
+          tag: "Reg. 21A Explanation • Common Director Disqualification",
+          scenario: "Mr. Deshmukh is a Non-Executive Non-Independent Director on the Board of Alpha Pharma Ltd. and is also a Director on the Board of Crown Merchant Bankers Ltd. Neither company holds any shares in the other.",
+          question: "Can Crown Merchant Bankers Ltd. act as Lead Manager to Alpha Pharma Ltd.'s public issue under Regulation 21A?",
+          options: [
+            "Yes, because cross-shareholding between the two companies is 0%",
+            "No, under the Explanation to Regulation 21A, having a common director (excluding an independent director) makes the Merchant Banker an 'Associate' of the issuer, barring it from acting as Lead Manager",
+            "Yes, if Mr. Deshmukh abstains from one Board meeting",
+            "Yes, because only whole-time common directors trigger disqualification"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 21A ke Explanation mein sirf ≥15% shareholding hi nahi, balki agar issuer aur Merchant Banker ke Board par koi COMMON DIRECTOR ho (independent director ko chhod kar), toh bhi dono 'Associates' maane jaate hain aur Merchant Banker Lead Manager nahi ban sakta!"
+        }
+      ];
+
+      /* =========================================================================
+         HELPER & RENDER FUNCTIONS
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateHeaderStats() {
+        const pill = document.getElementById("statsPill");
+        const fill = document.getElementById("headerProgressFill");
+        const label = document.getElementById("headerProgressLabel");
+        const pct = Math.round((state.studied.length / cardsData.length) * 100);
+
+        if (pill) {
+          pill.innerHTML =
+            "<span>" +
+            cardsData.length +
+            ' Cards</span><span>•</span><span class="star-count">★ ' +
+            state.starred.length +
+            ' Starred</span><span>•</span><span class="studied-count">✓ ' +
+            state.studied.length +
+            "/" +
+            cardsData.length +
+            ' Read</span><span>•</span><span>Quiz ' +
+            state.quizScore +
+            "/" +
+            quizData.length +
+            "</span>";
+        }
+        if (fill) {
+          fill.style.width = pct + "%";
+        }
+        if (label) {
+          label.textContent = pct + "% Read";
+        }
+      }
+
+      function getFilteredCards() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+        return cardsData.filter(function (item) {
+          const matchChapter = activeChapter === "ALL" || item.chapter === activeChapter;
+          const matchStar = activeTab !== "STARRED" || state.starred.indexOf(item.id) !== -1;
+          const corpus = (
+            item.regBadge +
+            " " +
+            item.chapterTag +
+            " " +
+            item.title +
+            " " +
+            item.statutoryText +
+            " " +
+            item.bullets.join(" ") +
+            " " +
+            item.hinglishExample +
+            " " +
+            item.csTrap
+          ).toLowerCase();
+          const matchSearch = !query || corpus.indexOf(query) !== -1;
+          return matchChapter && matchStar && matchSearch;
+        });
+      }
+
+      function toggleStar(id) {
+        const idx = state.starred.indexOf(id);
+        if (idx !== -1) {
+          state.starred.splice(idx, 1);
+        } else {
+          state.starred.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function clearAllStars() {
+        state.starred = [];
+        saveState();
+        render();
+      }
+
+      function toggleStudied(id) {
+        const idx = state.studied.indexOf(id);
+        if (idx !== -1) {
+          state.studied.splice(idx, 1);
+        } else {
+          state.studied.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function toggleFlashcardMastered(id) {
+        const idx = state.flashcardMastered.indexOf(id);
+        if (idx !== -1) {
+          state.flashcardMastered.splice(idx, 1);
+        } else {
+          state.flashcardMastered.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function toggleCollapse(id) {
+        const idx = state.collapsed.indexOf(id);
+        if (idx !== -1) {
+          state.collapsed.splice(idx, 1);
+        } else {
+          state.collapsed.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function expandAllCards() {
+        state.collapsed = [];
+        saveState();
+        render();
+      }
+
+      function collapseAllCards() {
+        state.collapsed = cardsData.map(function (c) {
+          return c.id;
+        });
+        saveState();
+        render();
+      }
+
+      function answerQuiz(qId, chosenIndex, correctIndex) {
+        if (state.quizAnswers[qId] !== undefined) return;
+        state.quizAnswers[qId] = chosenIndex;
+        if (chosenIndex === correctIndex) {
+          state.quizScore += 1;
+        }
+        saveState();
+        render();
+      }
+
+      function resetQuiz() {
+        state.quizAnswers = {};
+        state.quizScore = 0;
+        saveState();
+        render();
+      }
+
+      function setTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        render();
+      }
+
+      function renderCardHtml(item, allowCollapse) {
+        const starred = state.starred.indexOf(item.id) !== -1;
+        const studied = state.studied.indexOf(item.id) !== -1;
+        const isCollapsed = allowCollapse && state.collapsed.indexOf(item.id) !== -1;
+
+        return (
+          '<article class="study-card ' +
+          (starred ? "is-starred " : "") +
+          (studied ? "is-mastered" : "") +
+          '">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(item.regBadge) +
+          "</span>" +
+          '<span class="chapter-badge">' +
+          escapeHtml(item.chapterTag) +
+          "</span>" +
+          (studied ? '<span class="mastered-badge">✓ Read</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title">' +
+          escapeHtml(item.title) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (studied ? "mastered" : "") +
+          '" data-master-id="' +
+          escapeHtml(item.id) +
+          '" title="Mark / Unmark as Read">' +
+          (studied ? "✓" : "○") +
+          "</button>" +
+          '<button type="button" class="star-btn ' +
+          (starred ? "starred" : "") +
+          '" data-star-id="' +
+          escapeHtml(item.id) +
+          '" title="Star / Unstar for Revision">★</button>' +
+          "</div>" +
+          "</div>" +
+          '<p class="statutory-text">' +
+          escapeHtml(item.statutoryText) +
+          "</p>" +
+          (allowCollapse
+            ? '<button type="button" class="toggle-details-btn" data-collapse-id="' +
+              escapeHtml(item.id) +
+              '">' +
+              (isCollapsed ? "▸ Expand Rules, Easy Hinglish Example & Exam Trap" : "▾ Collapse Provisions") +
+              "</button>"
+            : "") +
+          '<div class="collapsible-body ' +
+          (isCollapsed ? "collapsed" : "") +
+          '">' +
+          '<div class="section-label">Statutory Rules, Limits &amp; Sub-Clauses</div>' +
+          '<ul class="detail-list">' +
+          item.bullets
+            .map(function (b) {
+              return "<li>" + b + "</li>";
+            })
+            .join("") +
+          "</ul>" +
+          '<div class="hinglish-box">' +
+          '<div class="hinglish-box-title">💡 Easy Hinglish Example</div>' +
+          escapeHtml(item.hinglishExample) +
+          "</div>" +
+          '<div class="cs-trap-box"><strong>CS Exam &amp; Practical Trap:</strong> ' +
+          escapeHtml(item.csTrap) +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function getFlashcardDeck() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        const filtered = flashcardsData.filter(function (fc) {
+          if (!query) return true;
+          return (fc.badge + " " + fc.question + " " + fc.answer).toLowerCase().indexOf(query) !== -1;
+        });
+
+        if (!state.shuffledOrder || !state.shuffledOrder.length) {
+          return filtered;
+        }
+        const map = {};
+        filtered.forEach(function (c) {
+          map[c.id] = c;
+        });
+        const ordered = [];
+        state.shuffledOrder.forEach(function (id) {
+          if (map[id]) {
+            ordered.push(map[id]);
+            delete map[id];
+          }
+        });
+        Object.keys(map).forEach(function (id) {
+          ordered.push(map[id]);
+        });
+        return ordered;
+      }
+
+      function renderSlides() {
+        const deck = getFlashcardDeck();
+        if (!deck.length) {
+          return '<div class="empty-state">No Merchant Banker flashcards match your current search filter.</div>';
+        }
+        if (state.slideIndex >= deck.length) {
+          state.slideIndex = 0;
+        }
+        if (state.slideIndex < 0) {
+          state.slideIndex = deck.length - 1;
+        }
+        const current = deck[state.slideIndex];
+        const isMastered = state.flashcardMastered.indexOf(current.id) !== -1;
+        const pct = Math.round(((state.slideIndex + 1) / deck.length) * 100);
+
+        const bodyHtml = state.slideRevealed
+          ? '<div class="hinglish-box" style="margin-top:14px;">' +
+            '<div class="hinglish-box-title">✓ Statutory Answer &amp; Key Rule</div>' +
+            escapeHtml(current.answer) +
+            "</div>"
+          : '<div class="flashcard-recall-mask">' +
+            '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Active Recall Mode: Recall the exact regulation, net worth limit, or timeline before flipping!</div>' +
+            '<button type="button" class="reveal-btn" id="revealSlideBtn">Flip Card / Reveal Answer</button>' +
+            "</div>";
+
+        return (
+          '<div class="slide-shell">' +
+          "<div>" +
+          '<div class="slide-top-toolbar">' +
+          '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Active Recall Deck (' +
+          deck.length +
+          ' Cards • <span style="color:var(--green);">' +
+          state.flashcardMastered.length +
+          " Mastered</span>)</span>" +
+          '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="reset-btn" id="shuffleDeckBtn">⇄ Shuffle Deck</button>' +
+          (state.shuffledOrder
+            ? '<button type="button" class="reset-btn" id="resetOrderBtn">Reset Order</button>'
+            : "") +
+          "</div>" +
+          "</div>" +
+          '<div class="slide-progress-bar"><div class="slide-progress-fill" style="width:' +
+          pct +
+          '%"></div></div>' +
+          '<article class="study-card ' +
+          (isMastered ? "is-mastered" : "") +
+          '" style="margin-bottom:0;">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(current.badge) +
+          "</span>" +
+          (isMastered ? '<span class="mastered-badge">✓ Mastered</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title" style="font-size:1.05rem;">' +
+          escapeHtml(current.question) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (isMastered ? "mastered" : "") +
+          '" data-fc-master-id="' +
+          escapeHtml(current.id) +
+          '" title="Toggle Mastered">' +
+          (isMastered ? "✓ Mastered" : "Mark Mastered") +
+          "</button>" +
+          "</div>" +
+          "</div>" +
+          bodyHtml +
+          "</article>" +
+          "</div>" +
+          '<div class="slide-controls">' +
+          '<button type="button" class="slide-nav-btn" id="prevSlideBtn" ' +
+          (state.slideIndex === 0 ? "disabled" : "") +
+          ">← Previous</button>" +
+          '<div class="slide-counter">Card ' +
+          (state.slideIndex + 1) +
+          " of " +
+          deck.length +
+          "</div>" +
+          '<button type="button" class="slide-nav-btn primary" id="nextSlideBtn" ' +
+          (state.slideIndex === deck.length - 1 ? "disabled" : "") +
+          ">Next →</button>" +
+          "</div>" +
+          "</div>"
+        );
+      }
+
+      function renderMatrix() {
+        const m1Rows = categoriesMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.category) +
+              "</strong></td><td>" +
+              escapeHtml(r.permittedActivities) +
+              "</td><td><strong>" +
+              escapeHtml(r.leadManagerRight) +
+              "</strong></td><td>" +
+              escapeHtml(r.minNetWorth) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m2Rows = financialThresholdsMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.parameter) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.limitOrRule) +
+              "</strong></td><td>" +
+              escapeHtml(r.remarks) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m3Rows = conflictMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.ruleArea) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.threshold) +
+              "</strong></td><td>" +
+              escapeHtml(r.legalImpact) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const m4Rows = feesPenaltiesMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.item) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.amountOrTimeline) +
+              "</strong></td><td>" +
+              escapeHtml(r.consequenceOrNotes) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        return (
+          '<div class="matrix-section-title">1. Category I vs. Category II vs. Category III vs. Category IV Merchant Bankers [Reg. 3(2)]</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Category</th><th>Permitted Activities</th><th>Lead Manager / BRLM Eligibility</th><th>Capital Adequacy</th></tr></thead>" +
+          "<tbody>" +
+          m1Rows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">2. Core Financial Thresholds, Underwriting Limits &amp; Record Rules</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Statutory Parameter</th><th>Limit / Timeline</th><th>Key Compliance Notes</th></tr></thead>" +
+          "<tbody>" +
+          m2Rows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">3. Conflict of Interest, Associate Restrictions [Reg. 21A] &amp; Ring-Fencing [Reg. 13A]</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Provision / Area</th><th>Trigger Threshold / Scope</th><th>Legal Consequence &amp; Exceptions</th></tr></thead>" +
+          "<tbody>" +
+          m3Rows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">4. Schedule II Fees, Timelines &amp; SEBI Act Monetary Penalties</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Fee / Default Event</th><th>Amount / Statutory Timeline</th><th>Consequence / Regulatory Action</th></tr></thead>" +
+          "<tbody>" +
+          m4Rows +
+          "</tbody></table></div>"
+        );
+      }
+
+      function renderQuiz() {
+        const answeredCount = Object.keys(state.quizAnswers).length;
+        const headerHtml =
+          '<div class="quiz-banner">' +
+          "<div><strong>CS Professional Merchant Bankers Scenario Quiz:</strong> " +
+          state.quizScore +
+          " / " +
+          quizData.length +
+          " Correct (" +
+          answeredCount +
+          " of " +
+          quizData.length +
+          " attempted)</div>" +
+          '<button type="button" class="reset-btn danger" id="resetQuizBtn">Reset Quiz Progress</button>' +
+          "</div>";
+
+        const cardsHtml = quizData
+          .map(function (q, idx) {
+            const chosen = state.quizAnswers[q.id];
+            const optionsHtml = q.options
+              .map(function (opt, optIdx) {
+                let cls = "option-btn";
+                if (chosen !== undefined) {
+                  if (optIdx === q.correct) cls += " correct";
+                  else if (optIdx === chosen) cls += " wrong";
+                }
+                return (
+                  '<button type="button" class="' +
+                  cls +
+                  '" data-qid="' +
+                  escapeHtml(q.id) +
+                  '" data-opt="' +
+                  optIdx +
+                  '" data-ans="' +
+                  q.correct +
+                  '" ' +
+                  (chosen !== undefined ? "disabled" : "") +
+                  ">" +
+                  String.fromCharCode(65 + optIdx) +
+                  ". " +
+                  escapeHtml(opt) +
+                  "</button>"
+                );
+              })
+              .join("");
+
+            return (
+              '<article class="study-card">' +
+              '<div class="badge-row"><span class="reg-badge">Caselet ' +
+              (idx + 1) +
+              " of " +
+              quizData.length +
+              '</span><span class="chapter-badge">' +
+              escapeHtml(q.tag) +
+              "</span></div>" +
+              '<div class="scenario-box"><strong>Facts / Scenario:</strong> ' +
+              escapeHtml(q.scenario) +
+              "</div>" +
+              '<div class="quiz-question">' +
+              escapeHtml(q.question) +
+              "</div>" +
+              optionsHtml +
+              (chosen !== undefined
+                ? '<div class="explanation-box">' + escapeHtml(q.explanation) + "</div>"
+                : "") +
+              "</article>"
+            );
+          })
+          .join("");
+
+        return headerHtml + cardsHtml;
+      }
+
+      function render() {
+        const main = document.getElementById("appMain");
+        if (!main) return;
+
+        if (activeTab === "MATRIX") {
+          main.innerHTML = renderMatrix();
+          return;
+        }
+
+        if (activeTab === "QUIZ") {
+          main.innerHTML = renderQuiz();
+          const resetBtn = document.getElementById("resetQuizBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", resetQuiz);
+          }
+          main.querySelectorAll(".option-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const qId = btn.getAttribute("data-qid");
+              const opt = parseInt(btn.getAttribute("data-opt"), 10);
+              const ans = parseInt(btn.getAttribute("data-ans"), 10);
+              answerQuiz(qId, opt, ans);
+            });
+          });
+          return;
+        }
+
+        if (activeTab === "SLIDES") {
+          main.innerHTML = renderSlides();
+          const revealBtn = document.getElementById("revealSlideBtn");
+          const prevBtn = document.getElementById("prevSlideBtn");
+          const nextBtn = document.getElementById("nextSlideBtn");
+          const shuffleBtn = document.getElementById("shuffleDeckBtn");
+          const resetOrderBtn = document.getElementById("resetOrderBtn");
+
+          if (revealBtn) {
+            revealBtn.addEventListener("click", function () {
+              state.slideRevealed = true;
+              saveState();
+              render();
+            });
+          }
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+              if (state.slideIndex > 0) {
+                state.slideIndex -= 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              const deck = getFlashcardDeck();
+              if (state.slideIndex < deck.length - 1) {
+                state.slideIndex += 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (shuffleBtn) {
+            shuffleBtn.addEventListener("click", function () {
+              const ids = flashcardsData.map(function (c) {
+                return c.id;
+              });
+              for (let i = ids.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = ids[i];
+                ids[i] = ids[j];
+                ids[j] = tmp;
+              }
+              state.shuffledOrder = ids;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          if (resetOrderBtn) {
+            resetOrderBtn.addEventListener("click", function () {
+              state.shuffledOrder = null;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          main.querySelectorAll("[data-fc-master-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-fc-master-id");
+              if (id) toggleFlashcardMastered(id);
+            });
+          });
+          return;
+        }
+
+        const filtered = getFilteredCards();
+
+        if (!filtered.length) {
+          main.innerHTML =
+            '<div class="empty-state">' +
+            (activeTab === "STARRED"
+              ? "No starred Merchant Banker cards yet. Tap ★ on any regulation card to bookmark it for quick revision."
+              : "No matching Merchant Banker regulations or Hinglish examples found for your search/chapter filter.") +
+            "</div>";
+          return;
+        }
+
+        const barHtml =
+          activeTab === "STARRED"
+            ? '<div class="result-bar"><span>★ ' +
+              filtered.length +
+              ' Starred Merchant Banker Cards</span><div class="toolbar-actions"><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button><button type="button" class="reset-btn danger" id="clearStarsBtn">Clear All Stars</button></div></div>'
+            : '<div class="result-bar"><span>Showing ' +
+              filtered.length +
+              " of " +
+              cardsData.length +
+              ' Deep Merchant Banker Cards (with Easy Hinglish Examples)</span><div class="toolbar-actions"><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button></div></div>';
+
+        main.innerHTML =
+          barHtml +
+          filtered
+            .map(function (item) {
+              return renderCardHtml(item, true);
+            })
+            .join("");
+
+        const clearStarsBtn = document.getElementById("clearStarsBtn");
+        const expandAllBtn = document.getElementById("expandAllBtn");
+        const collapseAllBtn = document.getElementById("collapseAllBtn");
+
+        if (clearStarsBtn) {
+          clearStarsBtn.addEventListener("click", clearAllStars);
+        }
+        if (expandAllBtn) {
+          expandAllBtn.addEventListener("click", expandAllCards);
+        }
+        if (collapseAllBtn) {
+          collapseAllBtn.addEventListener("click", collapseAllCards);
+        }
+
+        main.querySelectorAll(".star-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-star-id");
+            if (id) toggleStar(id);
+          });
+        });
+
+        main.querySelectorAll(".master-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-master-id");
+            if (id) toggleStudied(id);
+          });
+        });
+
+        main.querySelectorAll(".toggle-details-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-collapse-id");
+            if (id) toggleCollapse(id);
+          });
+        });
+      }
+
+      /* =========================================================================
+         EVENT LISTENERS & INITIALIZATION
+         ========================================================================= */
+      document.getElementById("searchInput").addEventListener("input", function () {
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.getElementById("chapterSelect").addEventListener("change", function (e) {
+        activeChapter = e.target.value;
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (activeTab !== "SLIDES") return;
+        const deck = getFlashcardDeck();
+        if (!deck.length) return;
+        if (e.key === "ArrowRight" && state.slideIndex < deck.length - 1) {
+          state.slideIndex += 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.slideIndex > 0) {
+          state.slideIndex -= 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        }
+      });
+
+      updateHeaderStats();
+      render();
+    })();
+  </script>
+</body>
+</html>
